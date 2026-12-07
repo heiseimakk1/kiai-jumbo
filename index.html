@@ -209,6 +209,10 @@ footer{position:relative;background:linear-gradient(0deg,#4a050d,#8e0d19);border
 .tag.t10 b{font-size:27px;background:linear-gradient(90deg,#ff9a9a,#ffd88a,#fff7a8,#a8ffbc,#9ae8ff,#c4b6ff,#ffaaea,#ff9a9a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 1.6s linear infinite;filter:drop-shadow(0 0 5px #ffffff88)}
 .tag.t10 .tb i{background:linear-gradient(90deg,#ff6bd6,#ffe96b,#5ad0ff)}
 .impact{position:absolute;z-index:5;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:4px solid #ffe38a;pointer-events:none;opacity:0}
+body.calm .aura.a2{animation-duration:2.4s}
+body.calm .aura.a100{animation:none}
+body.calm .buy.b10{animation-duration:5s}
+body.calm .buy.b100::after{animation:none}
 .flash{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff,#fff6c9aa 40%,transparent 75%);opacity:0}
 /* 高額当せんの大きな表示（流れを止めない） */
 .jack{position:absolute;left:0;right:0;top:46%;z-index:4;pointer-events:none;text-align:center;transform:translateY(-50%)}
@@ -278,6 +282,10 @@ th{color:var(--dim);font-weight:500}
   </div>
   <div class="fx"><input id="fG" inputmode="numeric" data-tp="phG" placeholder="組（例 12）"><input id="fN" inputmode="numeric" data-tp="phN" placeholder="番号（例 123456）"></div>
   <div class="note" data-t="fixNote">固定の番号：組は1〜くじの組数、番号は100000〜199999。誕生日や記念日の番号で「毎年同じ番号」ごっこができます。</div>
+  <h3 data-t="scrH">画面</h3>
+  <div class="note" style="margin-top:0;font-size:14px;color:var(--ink)" data-t="calmT">点滅を控えめにする</div>
+  <div class="note" style="margin-top:2px" data-t="calmS">超ボーナスや大当たりの、激しい光の点滅と白い光を弱めます。光に敏感な方におすすめです（演出は少しおとなしくなります）。</div>
+  <div class="seg2" id="calmSeg"><button data-calm="0" data-t="off">オフ</button><button data-calm="1" data-t="on">オン</button></div>
   <h3 data-t="langH">言語 / Language</h3>
   <div class="note" style="margin-top:0" data-t="langS">画面の文字の言語を切り替えます</div>
   <div class="seg2" id="langSeg"><button data-lang="ja">日本語</button><button data-lang="en">English</button></div>
@@ -409,11 +417,11 @@ const D={
  rec:['記録','Records'],set:['設定','Settings'],sndOn:['音:入','Sound: On'],sndOff:['音:切','Sound: Off'],
  sCount:['買った枚数','Tickets'],sSpent:['使った金額','Spent'],sWon:['当たった金額','Won'],sBal:['収支','Net'],sRate:['当たった確率','Hit rate'],sRet:['戻ってきた割合','Payback'],
  play:['プレイ {0}','Play {0}'],recent:['最近：{0}','Recent: {0}'],noneYet:['まだ1枚も買っていません','No tickets yet'],
- hint:['<big class="mincho">気合いで当てろ。</big><span class="ph">下のボタンを連打すると、</span><span class="ph">1枚300円で買い続けます。</span><br><span class="ph">速く押すほど気合いが溜まり、</span><span class="ph">まとめ買いになります。</span>','<big class="mincho">Win it with sheer grit.</big>Mash the button below to keep buying tickets at ¥300 each.<br>The faster you tap, the more Kiai builds up — and the more you buy at once.'],
+ hint:['<big class="mincho">気合いで当てろ。</big><span class="ph">下のボタンを連打すると、</span><span class="ph">1枚300円で買い続けます。</span><br><span class="ph">速く押すほど気合いが溜まり、</span><span class="ph">まとめ買いになります。</span>','<big class="mincho">Win it with sheer grit.</big>Mash the button below to keep buying tickets at ¥300 (about $2) each.<br>The faster you tap, the more Kiai builds up — and the more you buy at once.'],
  giveup:['あきらめる？','Give up?'],latest:['↑ 最新の山へ','↑ Back to the top'],
  kiai:['気合い','KIAI'],rankSmall:['ランク','RANK'],rankAria:['ランク一覧を見る','See all ranks'],
  pchint:['Enterキー または クリックの連打で買えます','Mash Enter or click to buy'],
- buy:['宝くじを{0}口買う','Buy {0} Ticket{1}'],sub:['1口 300円・{0}','¥300 each · {0}'],subBonus:['{0}（{1}）・残り{2}秒','{0} ({1}) · {2}s left'],
+ buy:['宝くじを{0}口買う','Buy {0} Ticket{1}'],sub:['1口 300円・{0}','¥300 (~$2) each · {0}'],subBonus:['{0}（{1}）・残り{2}秒','{0} ({1}) · {2}s left'],
  m_bara:['バラ','Random'],m_ren:['連番','Sequential'],m_fix:['固定 {0}','Fixed {0}'],
  lvTap:['{0}口ずつ','{0} per tap'],lvMany:['{0}口まとめ','{0} per tap'],lvMax:['{0}口！限界','{0}! MAX'],
  floor:['― ここから始まった ―','— Where it all began —'],close2:['おしい','close!'],
@@ -426,7 +434,7 @@ const D={
  langH:['言語 / Language','言語 / Language'],langS:['画面の文字の言語を切り替えます','Switches the language of all on-screen text'],
  // 説明
  i1T:['本物と同じ確率です','Real-World Odds'],
- i1P:['このゲームの宝くじは、本物のジャンボ宝くじと同じ当せん金・同じ本数で抽せんしています。1口300円。買った瞬間に結果が出ます。','These tickets pay out exactly like a real Japanese “Jumbo” lottery — same prizes, same number of winners. ¥300 a ticket, and you see the result the instant you buy.'],
+ i1P:['このゲームの宝くじは、本物のジャンボ宝くじと同じ当せん金・同じ本数で抽せんしています。1口300円。買った瞬間に結果が出ます。','These tickets pay out exactly like a real Japanese “Jumbo” lottery — same prizes, same number of winners. ¥300 (about $2) a ticket, and you see the result the instant you buy.'],
  i1a:['1等 5億円<b>1,000万分の1</b>','1st Prize ¥500M<b>1 in 10 million</b>'],i1b:['何か当たる<b>約11%</b>','Win anything<b>about 11%</b>'],i1c:['戻ってくるのは<b>平均 約47%</b>','Money back<b>avg. about 47%</b>'],
  i2T:['連打で、もっと買える','Mash to Buy More'],
  i2a:['<b>1口</b><span>1回タップすると、宝くじを1口買います<span class="pconly">（PCはEnterキーかクリック）</span></span>','<b>1 ticket</b><span>Tap once to buy one ticket<span class="pconly"> (PC: Enter or click)</span></span>'],
@@ -487,6 +495,7 @@ const D={
  akirameAdd:['使ったお金は{0}。',' You spent {0}.'],
  kaiHit:['1等も含めて、ぜんぶ自分のものです。',' The 1st Prize is all yours, too.'],kaiMiss:['1等は理論上、この山のどこかに…あったはずでした。',' In theory, the 1st Prize was somewhere in that pile…'],
  tNum:['{0}組 {1}','Grp {0} No.{1}'],tNumBan:['{0}組 {1}番','Grp {0} No.{1}'],grp:['{0}組','Grp {0}'],
+ scrH:['画面','Display'],calmT:['点滅を控えめにする','Reduce Flashing'],calmS:['超ボーナスや大当たりの、激しい光の点滅と白い光を弱めます。光に敏感な方におすすめです（演出は少しおとなしくなります）。','Tones down the rapid flashing and bright white bursts in Super Bonus and big wins. Recommended if you’re sensitive to light (effects get a little calmer).'],off:['オフ','Off'],on:['オン','On'],
  rkBig:['ランクアップ！','RANK UP!'],rkMul:['これからずっと 口数×{0}','Tickets ×{0} from now on'],toNext:['次の「{0}」まで あと<b>{1}</b>','<b>{1}</b> to “{0}”'],rkTop:['最高ランク！ これ以上はありません','Top rank — nowhere left to climb'],
  tapStart:['タップしてはじめる','TAP TO START'],tapStartPc:['クリック または Enterではじめる','CLICK OR PRESS ENTER'],
  jp7:['7億円','¥700M'],lotTag:['1等・前後賞あわせて','1st + Next-Door total']
@@ -567,6 +576,8 @@ const fresh=()=>({count:0,total:0,off:0,won:0,lot:'normal',mode:'bara',fix:[0,23
 let S=fresh();
 let ENDS={};
 const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+// ドルの目安（英語版のシェア画像だけで使う。1ドル＝約150円）
+const usd=n=>{const a=Math.abs(n)/150,c=x=>x.toFixed(1).replace(/\.0$/,'');return '≈ $'+(a>=1e9?c(a/1e9)+'B':a>=1e6?c(a/1e6)+'M':fmt(Math.round(a)))};
 const yen=n=>{n=Math.round(n);const a=Math.abs(n);let s;if(LANG==='en'){const c=x=>x.toFixed(2).replace(/\.?0+$/,'');s=a>=1e9?'¥'+c(a/1e9)+' billion':a>=1e6?'¥'+c(a/1e6)+' million':'¥'+fmt(a);return (n<0?'−':'')+s}if(a>=1e8)s=(a/1e8).toFixed(2).replace(/\.?0+$/,'')+'億円';else if(a>=1e4&&a%1e4===0)s=fmt(a/1e4)+'万円';else s=fmt(a)+'円';return (n<0?'−':'')+s};
 const gs=g=>String(g+1).padStart(2,'0');
 const ns=n=>String(100000+n);
@@ -773,7 +784,7 @@ function frame(now){
     c:bonus.k===2?'#ffe38a':bonus.k===10?`hsl(${Math.random()*360},100%,75%)`:(Math.random()<.5?'#ffe38a':'#e0b8ff'),st:bonus.k===10})}
   if(!bonus&&Math.random()<.3)parts.push({x:Math.random()*W,y:H*(.2+Math.random()*.8),t:0,d:1+Math.random(),s:2+Math.random()*3,c:'#ffe9a8'});
   for(let k=parts.length-1;k>=0;k--){const q=parts[k];q.t+=dt;if(q.b){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=420*dt;q.vx*=.985}else q.y-=dt*30;let a=q.b?Math.max(0,1-q.t/q.d):Math.sin(Math.min(1,q.t/q.d)*Math.PI);if(q.st){a=Math.random()<.5?1:.1;q.c=`hsl(${Math.random()*360|0},100%,${70+Math.random()*25|0}%)`}star(q.x,q.y,q.s,a,q.c);if(q.t>=q.d)parts.splice(k,1)}
-  {const au=$('aura');if(bonus&&bonus.k===10){const on=(now/55|0)%2===0;au.style.opacity=on?1:.25;au.style.filter=`hue-rotate(${(now*.9)%360|0}deg) brightness(${on?1.6:1})`}
+  {const au=$('aura');if(bonus&&bonus.k===10){if(CALM){au.style.opacity=.75;au.style.filter=`hue-rotate(${(now*.12)%360|0}deg)`}else{const on=(now/55|0)%2===0;au.style.opacity=on?1:.25;au.style.filter=`hue-rotate(${(now*.9)%360|0}deg) brightness(${on?1.6:1})`}}
    else if(au.style.filter){au.style.filter='';au.style.opacity=''}}
   idleCheck(now);
   $('latest').style.display=follow?'none':'block';
@@ -798,7 +809,7 @@ function puchun(ms,reveal,lv){
   // ① 砂嵐と横線（0.2秒）→ ② 白い線にしぼんで消える → ③ 真っ暗（走査線だけ）
   anim(ln,[{transform:'scaleX(1) scaleY(.03)',opacity:1},{transform:'scaleX(1) scaleY(.008)',opacity:1,offset:.35},{transform:'scaleX(.02) scaleY(.008)',opacity:1,offset:.75},{transform:'scale(0)',opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{ov.classList.remove('on');quietUntil=0;const p=puch;puch=null;fullFlash();try{p.reveal()}catch(e){}},ms)}
-function fullFlash(){const f=$('pflash');anim(f,[{opacity:1},{opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'})}
+function fullFlash(){const f=$('pflash');anim(f,[{opacity:CALM?.3:1},{opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'})}
 function rollBonus(){
   if(bonus||puch||S.total<30)return;const r=Math.random();let k=0;
   if(r<BON[10].p)k=10;else if(r<BON[10].p+BON[2].p)k=2;
@@ -810,7 +821,7 @@ function shake(px,ms){anim(stage,[{transform:'translate(0,0)'},{transform:`trans
 function burst(x,y,n,rainbow){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,sp=120+Math.random()*380;
   parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,t:0,d:.8+Math.random()*.9,s:3+Math.random()*7,b:1,
     c:rainbow?`hsl(${Math.random()*360},100%,72%)`:(Math.random()<.7?'#ffe38a':'#ffffff')})}}
-function flash(o=.85){const f=document.createElement('div');f.className='flash';stage.append(f);anim(f,[{opacity:o},{opacity:0}],{duration:450,easing:'ease-out',fill:'forwards'});setTimeout(()=>f.remove(),500)}
+function flash(o=.85){if(CALM)o*=.3;const f=document.createElement('div');f.className='flash';stage.append(f);anim(f,[{opacity:o},{opacity:0}],{duration:450,easing:'ease-out',fill:'forwards'});setTimeout(()=>f.remove(),500)}
 // 4等・3等・2等：画面の真ん中に大きく出す（流れは止めない）
 let jackEl=null,jackLv=0,jackT=0;
 function showJack(i){const lk=lkOf(i),pr=prOf(i),L=LOTS[lk],lv=L.SL[pr],P=L.P[pr],v=T[i];
@@ -906,7 +917,15 @@ function spawnPlus(m){const bw=stage;if(bw.querySelectorAll('.plus').length>40)r
     {transform:`translate(${dx}px,-117px) scale(1)`,opacity:1,offset:.7},{transform:`translate(${dx}px,-170px) scale(.95)`,opacity:0}],{duration:1300,easing:'linear',fill:'forwards'})}
   catch(e){el.style.opacity=1}setTimeout(()=>el.remove(),1350)}
 $('buy').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
-addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter')&&!document.querySelector('.ov.on,.big.on,.endov.on,.shov.on')){e.preventDefault();if(!e.repeat)tap()}});
+// 決定キー：Enter・テンキーのEnter・スペース（e.code が空の環境もあるので e.key も見る）
+const isGo=e=>e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'||e.key==='Enter'||e.key===' ';
+addEventListener('keydown',e=>{if(!isGo(e)||e.isComposing)return;
+  // 遊び方の説明中は「次へ／はじめる」
+  if($('intro').classList.contains('on')){e.preventDefault();if(!e.repeat)$('iNext').click();return}
+  if(!document.querySelector('.ov.on,.big.on,.endov.on,.shov.on')){e.preventDefault();if(!e.repeat)tap()}});
+// ページを開いたら、キー入力をこのページで受け取れるようにする（Claudeのページなど、枠の中で開いた時のため）
+try{window.focus()}catch(e){}
+addEventListener('pointerdown',()=>{try{window.focus();if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur)document.activeElement.blur()}catch(e){}},{capture:false});
 
 // ===== 報告 =====
 function toast(t,s,cls=''){const d=document.createElement('div');d.className='toast '+cls;const b=document.createElement('b');b.textContent=t;d.append(b);
@@ -1068,12 +1087,13 @@ function drawShare(k){
   g.fillStyle='#fff';g.shadowColor='#ffcf4a';g.shadowBlur=24;g.fillText(head,Wd/2,435);g.shadowBlur=0;
   g.font=`700 36px ${GO}`;g.fillStyle='#ffe38a';g.fillText(t('clear')+' '+hms(tm),Wd/2,520);
   // 数字パネル
-  const rows=[[t('iTickets'),fmt(S.total)+(LANG==='en'?'':'口')],[t('eSpent'),yen(sp)],[t('eWon'),yen(S.won)],[t('eNet'),(bal>0?'+':'')+yen(bal)],
+  const en=LANG==='en';const rows=[[t('iTickets'),fmt(S.total)+(en?'':'口')],[t('eSpent'),yen(sp),en&&sp?usd(sp):''],[t('eWon'),yen(S.won),en&&S.won?usd(S.won):''],[t('eNet'),(bal>0?'+':'')+yen(bal),en&&bal?'≈ '+(bal<0?'−':'+')+usd(bal).slice(2):''],
     [t('eRet'),sp?(S.won/sp*100).toFixed(1)+'%':'–'],[t('eBest'),S.best?yen(S.best):t('none')],[t('eTaps'),t('tapsN',fmt(S.taps))],[t('iBonus'),t('bonusV2',S.bon[2],S.bon[10])]];
   const px=90,pw=(Wd-px*2-24)/2,ph=118;
   rows.forEach((r,j)=>{const x=px+(j%2)*(pw+24),y=580+((j/2)|0)*(ph+18);
     g.fillStyle='#2a0307cc';g.strokeStyle='#f3c65288';g.lineWidth=2;g.beginPath();g.roundRect(x,y,pw,ph,16);g.fill();g.stroke();
     g.textAlign='left';g.font=`500 26px ${GO}`;g.fillStyle='#e8c9a4';g.fillText(r[0],x+24,y+34);
+    if(r[2]){g.textAlign='right';g.font=`700 22px ${GO}`;g.fillStyle='#f3c652';g.fillText(r[2],x+pw-20,y+34);g.textAlign='left'}
     let f=46;g.font=`700 ${f}px ${GO}`;while(g.measureText(r[1]).width>pw-48&&f>24){f-=2;g.font=`700 ${f}px ${GO}`}
     g.fillStyle=r[0]===t('eNet')?(bal<0?'#8fd0ff':'#ffe38a'):'#fff4dc';g.fillText(r[1],x+24,y+82)});
   g.textAlign='center';
@@ -1219,6 +1239,11 @@ $('iNext').onclick=()=>{if(ipage===1){ipage=2;setIntro();play('buy_tap_bonus',{w
 $('iSkip').onclick=()=>{if(ipage===2){ipage=1;setIntro();play('buy_tap_bonus',{wait:true})}else{play('win_2',{wait:true});closeIntro()}};
 $('bHow').onclick=()=>{close();showIntro();play('win_1',{wait:true})};
 
+// ===== 点滅を控えめにする（端末に保存） =====
+let CALM=(()=>{try{return localStorage.getItem('kiai-jumbo-calm')==='1'}catch(e){return false}})();
+function applyCalm(){document.body.classList.toggle('calm',CALM);document.querySelectorAll('#calmSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.calm==='1')===CALM))}
+$('calmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-calm]');if(!b)return;CALM=b.dataset.calm==='1';try{localStorage.setItem('kiai-jumbo-calm',CALM?'1':'0')}catch(_){}applyCalm()});
+applyCalm();
 // ===== 言語の切り替え =====
 function applyLang(){document.documentElement.lang=LANG;document.title=t('title');
   document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=D[el.dataset.t][LANG==='en'?1:0]});
@@ -1244,7 +1269,7 @@ function titleIn(){const dp=$('tdepth');dp.innerHTML='';const lay=[];
   anim(L,[{transform:'translateY(-60vh) scale(1.5)',opacity:0},{transform:'translateY(0) scale(1.06,.9)',opacity:1,offset:.55},{transform:'scale(.97,1.04)',offset:.75},{transform:'scale(1)'}],{duration:850,easing:'cubic-bezier(.5,0,.3,1)',fill:'both'});
   for(const [d,i] of lay){const x=i*.55,y=i*1.15;
     anim(d,[{transform:'translate(0,0)'},{transform:'translate(0,0)',offset:.45},{transform:`translate(${x*1.5}px,${y*1.5}px)`,offset:.7},{transform:`translate(${x}px,${y}px)`}],{duration:1050,easing:'ease-out',fill:'both'})}
-  setTimeout(()=>{anim($('tflash'),[{opacity:.85},{opacity:0}],{duration:550,easing:'ease-out'});
+  setTimeout(()=>{anim($('tflash'),[{opacity:CALM?.3:.85},{opacity:0}],{duration:550,easing:'ease-out'});
     anim($('title'),[{transform:'translate(0,10px)'},{transform:'translate(-6px,-6px)'},{transform:'translate(5px,4px)'},{transform:'none'}],{duration:340});
     shineLoop()},470);
   // 「タップしてはじめる」は最初から出しておき、ゆっくり明滅
@@ -1263,7 +1288,7 @@ function titleOut(){const T=$('title');if(T.dataset.going)return;T.dataset.going
   anim($('tlogo'),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.06)'}],{duration:700,easing:'ease-out',fill:'both'});
   const A=anim(T,[{opacity:1},{opacity:1,offset:.25},{opacity:0}],{duration:800,easing:'ease-in-out',fill:'both'});if(A)A.onfinish=fin;else fin()}
 $('title').addEventListener('pointerdown',e=>{e.preventDefault();titleOut()});
-addEventListener('keydown',e=>{if(!$('title').classList.contains('off')&&(e.code==='Enter'||e.code==='Space'||e.code==='NumpadEnter')){e.preventDefault();e.stopImmediatePropagation();titleOut()}},true);
+addEventListener('keydown',e=>{if(!$('title').classList.contains('off')&&(e.code==='Enter'||e.code==='Space'||e.code==='NumpadEnter'||e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();titleOut()}},true);
 
 // ===== 開始 =====
 load();
