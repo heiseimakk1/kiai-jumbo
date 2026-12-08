@@ -879,7 +879,7 @@ function buyOne(animate){
   const [g,n]=pickNum(),Wn=drawW(S.off+i,S.lot),pr=judge(g,n,Wn,S.lot),nm=nearMiss(g,n,Wn,S.lot,pr);
   T[i]=g*1e5+n;F[i]=(LK.indexOf(S.lot)<<6)|(nm<<4)|pr;B[i]=bonus?BON[bonus.k].code:0;S.count++;S.total++;
   const amt=amtOf(i);
-  if(pr){S.won+=amt;S.wins++;const k=S.lot+':'+pr;S.tally[k]=(S.tally[k]||0)+1;if(amt>S.best)S.best=amt;if(pr===1)S.hit1=true}
+  if(pr){S.won+=amt;S.wins++;const k=S.lot+':'+pr;S.tally[k]=(S.tally[k]||0)+1;if(amt>S.best)S.best=amt;if(pr===1)S.hit1=true;/* 平成末期ミッション：1等を当てる */(()=>{try{const c=JSON.parse(localStorage.getItem('heisei_clear')||'{}');if(!c['kiai']){c['kiai']=Date.now();localStorage.setItem('heisei_clear',JSON.stringify(c))}}catch(e){}})()}
   if(nm>=2)S.oshii++;
   const msg=amt===300?(LANG==='en'?'+¥300':'+300'):amt?'+'+yen(amt):nm===1?t('close2'):'';
   if(animate||amt>=3000||nm>=2){const s=slot(i);fly.push({i,t:0,d:.9+Math.random()*.6,x0:s.x+(Math.random()-.5)*120,y0:camY-th-Math.random()*60,r0:(Math.random()-.5)*2,ph:Math.random()*6,amp:20+Math.random()*30,msg});flying.add(i)}
