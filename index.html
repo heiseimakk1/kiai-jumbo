@@ -286,8 +286,16 @@ th{color:var(--dim);font-weight:500}
 <div class="ov" id="ovRank"><div class="sheet" id="rankBody"></div></div>
 <div class="ov" id="ovSet"><div class="sheet">
   <button class="close" data-close data-t="close">閉じる</button><h2 class="mincho" data-t="set">設定</h2>
-  <button class="cash" id="bHow" style="margin-top:0" data-t="how">遊び方を見る</button>
-  <button class="danger" id="bReset" style="margin-top:8px" data-t="reset">はじめから（見つけたエンドは残ります）</button>
+  <!-- 共通の並び（2026-12-15）：音→画面→遊び方→その他 -->
+  <h3 data-t="sndH">音</h3>
+  <div class="seg2" id="sndSeg"><button data-snd="1" data-t="on">オン</button><button data-snd="0" data-t="off">オフ</button></div>
+  <h3 data-t="scrH">画面</h3>
+  <div class="note" style="margin-top:0;font-size:14px;color:var(--ink)" data-t="calmT">点滅を控えめにする</div>
+  <div class="note" style="margin-top:2px" data-t="calmS">超ボーナスや大当たりの、激しい光の点滅と白い光を弱めます。光に敏感な方におすすめです（演出は少しおとなしくなります）。</div>
+  <div class="seg2" id="calmSeg"><button data-calm="0" data-t="off">オフ</button><button data-calm="1" data-t="on">オン</button></div>
+  <div class="pcfs"><div class="note" style="margin-top:12px;font-size:14px;color:var(--ink)" data-t="fsT">全画面</div>
+  <div class="note" style="margin-top:2px" data-t="fsS">画面いっぱいに表示します（Escで戻ります）</div>
+  <div class="seg2" id="fsSeg"><button data-fs="0" data-t="off">オフ</button><button data-fs="1" data-t="on">オン</button></div></div>
   <h3 data-t="pickH">番号の選び方</h3>
   <div class="opt">
     <label><input type="radio" name="mode" value="bara" checked> <span data-t="bara">バラ</span><small data-t="baraS">毎回ランダムな番号</small></label>
@@ -296,13 +304,12 @@ th{color:var(--dim);font-weight:500}
   </div>
   <div class="fx"><input id="fG" inputmode="numeric" data-tp="phG" placeholder="組（例 12）"><input id="fN" inputmode="numeric" data-tp="phN" placeholder="番号（例 123456）"></div>
   <div class="note" data-t="fixNote">固定の番号：組は1〜くじの組数、番号は100000〜199999。誕生日や記念日の番号で「毎年同じ番号」ごっこができます。</div>
-  <h3 data-t="scrH">画面</h3>
-  <div class="note" style="margin-top:0;font-size:14px;color:var(--ink)" data-t="calmT">点滅を控えめにする</div>
-  <div class="note" style="margin-top:2px" data-t="calmS">超ボーナスや大当たりの、激しい光の点滅と白い光を弱めます。光に敏感な方におすすめです（演出は少しおとなしくなります）。</div>
-  <div class="seg2" id="calmSeg"><button data-calm="0" data-t="off">オフ</button><button data-calm="1" data-t="on">オン</button></div>
-  <h3 data-t="langH">言語 / Language</h3>
+  <h3 data-t="othH">その他</h3>
+  <h3 data-t="langH" style="font-size:14px;margin-top:4px">言語 / Language</h3>
   <div class="note" style="margin-top:0" data-t="langS">画面の文字の言語を切り替えます</div>
   <div class="seg2" id="langSeg"><button data-lang="ja">日本語</button><button data-lang="en">English</button></div>
+  <button class="cash" id="bHow" style="margin-top:14px" data-t="how">遊び方を見る</button>
+  <button class="danger" id="bReset" style="margin-top:8px" data-t="reset">はじめから（見つけたエンドは残ります）</button>
 </div></div>
 <div class="ov" id="ovTk" style="align-items:center"><div class="sheet" id="tkBody" style="border-radius:18px;border-bottom:1px solid var(--gold2);max-width:420px"></div></div>
 
@@ -445,7 +452,7 @@ const D={
  pickH:['番号の選び方','Picking Numbers'],bara:['バラ','Random'],baraS:['毎回ランダムな番号','A random number every time'],ren:['連番','Sequential'],renS:['番号が1つずつ続く','Numbers go up one by one'],fix:['固定','Fixed'],fixS:['決めた番号で買い続ける','Keep buying the same number'],
  phG:['組（例 12）','Group (e.g. 12)'],phN:['番号（例 123456）','Number (e.g. 123456)'],
  fixNote:['固定の番号：組は1〜くじの組数、番号は100000〜199999。誕生日や記念日の番号で「毎年同じ番号」ごっこができます。','Fixed number: group from 1 to the number of groups, number from 100000 to 199999. Try a birthday and play the “same number every year” game.'],
- langH:['言語 / Language','言語 / Language'],langS:['画面の文字の言語を切り替えます','Switches the language of all on-screen text'],
+ langH:['言語 / Language','言語 / Language'],sndH:['音','Sound'],othH:['その他','Other'],fsT:['全画面','Full screen'],fsS:['画面いっぱいに表示します（Escで戻ります）','Fill the screen (Esc to exit)'],langS:['画面の文字の言語を切り替えます','Switches the language of all on-screen text'],
  // 説明
  i1T:['本物と同じ確率です','Real-World Odds'],
  i1P:['このゲームの宝くじは、本物のジャンボ宝くじと同じ当せん金・同じ本数で抽せんしています。1口300円。買った瞬間に結果が出ます。','These tickets pay out exactly like a real Japanese “Jumbo” lottery — same prizes, same number of winners. ¥300 (about $2) a ticket, and you see the result the instant you buy.'],
@@ -1149,7 +1156,7 @@ function hud(){updExp();
    $('tally').innerHTML=L.P.map((p,k)=>{if(!p)return'';const n=S.tally[S.lot+':'+k]||0;return `<div class="${n?'got':''}${L.SL[k]>=7?' top':''}"><span>${pn(p[0],true)}</span><span>×${fmt(n)}</span></div>`}).join('')}
   const L=LOTS[S.lot];$('badge').innerHTML='<span>'+t('title')+'　'+t('lotTag')+'</span><em>'+t('jp7')+'</em>';
   if(!bonus)$('buySub').textContent=t('sub',{bara:t('m_bara'),ren:t('m_ren'),fix:t('m_fix',tnum(S.fix[0],S.fix[1]))}[S.mode]);
-  $('bSnd').textContent=S.sound?t('sndOn'):t('sndOff');
+  $('bSnd').textContent=S.sound?t('sndOn'):t('sndOff');try{syncSnd()}catch(e){}
 }
 
 // ===== 山の操作（スワイプで勢いよく、タップで詳細） =====
@@ -1258,6 +1265,13 @@ let CALM=(()=>{try{return localStorage.getItem('kiai-jumbo-calm')==='1'}catch(e)
 function applyCalm(){document.body.classList.toggle('calm',CALM);document.querySelectorAll('#calmSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.calm==='1')===CALM))}
 $('calmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-calm]');if(!b)return;CALM=b.dataset.calm==='1';try{localStorage.setItem('kiai-jumbo-calm',CALM?'1':'0')}catch(_){}applyCalm()});
 applyCalm();
+// ===== 設定の音・全画面（2026-12-15） =====
+function syncSnd(){document.querySelectorAll('#sndSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.snd==='1')===!!S.sound))}
+$('sndSeg').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;if((b.dataset.snd==='1')!==!!S.sound)$('bSnd').click();syncSnd()});
+$('bSnd').addEventListener('click',()=>setTimeout(syncSnd,0));
+{const pc=matchMedia('(hover:hover) and (pointer:fine)').matches&&document.documentElement.requestFullscreen,box=document.querySelector('.pcfs');
+ if(!pc)box.remove();else{const sy=()=>document.querySelectorAll('#fsSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.fs==='1')===!!document.fullscreenElement));sy();document.addEventListener('fullscreenchange',sy);
+ $('fsSeg').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;const on=b.dataset.fs==='1';if(on!==!!document.fullscreenElement)(on?document.documentElement.requestFullscreen():document.exitFullscreen()).catch(()=>{})})}}
 // ===== 言語の切り替え =====
 function applyLang(){document.documentElement.lang=LANG;document.title=t('title');
   document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=D[el.dataset.t][LANG==='en'?1:0]});
